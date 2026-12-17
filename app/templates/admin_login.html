@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Administrator Login | AVENARA Foundation</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <main class="admin-login-page">
+
+        <section class="admin-login-card">
+
+            <a href="{{ url_for('home') }}" class="admin-brand">
+                AVENARA
+                <span>FOUNDATION</span>
+            </a>
+
+            <p class="admin-eyebrow">SECURE ADMINISTRATION</p>
+
+            <h1>Welcome back.</h1>
+
+            <p class="admin-description">
+                Sign in to access the AVENARA administration dashboard.
+            </p>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="form-alert {{ category }}" role="alert">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form method="POST" action="{{ url_for('admin_login') }}">
+
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        autocomplete="username"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        autocomplete="current-password"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="admin-login-button">
+                    Sign In
+                </button>
+
+            </form>
+
+            <a href="{{ url_for('home') }}" class="admin-back-link">
+                ← Return to website
+            </a>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | AVENARA Foundation</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="admin-dashboard-body">
+
+    <header class="admin-header">
+        <a href="{{ url_for('home') }}" class="admin-brand">
+            AVENARA
+            <span>FOUNDATION</span>
+        </a>
+
+        <div class="admin-header-right">
+            <span>Administrator: {{ session.admin_username }}</span>
+            <a href="{{ url_for('admin_logout') }}" class="admin-logout">
+                Sign Out
+            </a>
+        </div>
+    </header>
+
+    <main class="admin-dashboard">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, message in messages %}
+            {% if category != 'admin_success' %}
+                <div class="form-alert {{ category }}" role="alert">
+                    {{ message }}
+                </div>
+            {% endif %}
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+        <section class="admin-welcome">
+            <p class="admin-eyebrow">ADMINISTRATION</p>
+            <h1>Volunteer applications</h1>
+            <p>
+                Review and manage expressions of interest from people
+                who would like to support AVENARA Foundation.
+            </p>
+        </section>
+
+        <section class="admin-statistics">
+            <div class="admin-stat-card">
+                <span>Total applications</span>
+                <strong>{{ applications|length }}</strong>
+            </div>
+
+            <div class="admin-stat-card">
+                <span>Latest submission</span>
+                <strong>
+                    {% if applications %}
+                        {{ applications[0].submitted_at }}
+                    {% else %}
+                        None yet
+                    {% endif %}
+                </strong>
+            </div>
+        </section>
+
+        <section class="admin-applications">
+            <h2>Applications received</h2>
+
+            {% if applications %}
+
+                <div class="admin-table-wrapper">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Interest</th>
+                                <th>Date submitted</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for application in applications %}
+                                <tr>
+                                    <td>
+    <a href="{{ url_for('admin_application', application_id=application.id) }}">
+        {{ application.full_name }}
+    </a>
+</td>
+                                    <td>{{ application.email }}</td>
+                                    <td>{{ application.interest|replace('_', ' ')|title }}</td>
+                                    <td>{{ application.submitted_at }}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+            {% else %}
+
+                <div class="admin-empty-state">
+                    <h3>No applications yet</h3>
+                    <p>
+                        Volunteer applications will appear here
+                        when someone submits the form.
+                    </p>
+                </div>
+
+            {% endif %}
+        </section>
+
+    </main>
+
+</body>
+</html>

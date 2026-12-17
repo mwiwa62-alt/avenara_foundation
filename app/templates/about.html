@@ -1,0 +1,235 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About Us | AVENARA Foundation</title>
+
+    <meta name="description"
+          content="Discover AVENARA Foundation, our mission, vision and commitment to humanitarian development.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="/" class="brand">
+        <span class="brand-symbol">A</span>
+        <span>
+            <strong>AVENARA</strong>
+            <small>FOUNDATION</small>
+        </span>
+    </a>
+          
+<button class="menu-toggle"
+        id="menuToggle"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mainNavigation">
+    <span></span>
+    <span></span>
+    <span></span>
+</button>
+
+<nav class="nav-links" id="mainNavigation">
+    <a href="/">Home</a>
+    <a href="/about">About</a>
+    <a href="/programs">Our Programs</a>
+    <a href="/volunteer">Volunteer</a>
+</nav>
+
+    <a href="/donate" class="nav-donate">
+        Donate <span>↗</span>
+    </a>
+</header>
+
+<main>
+
+    <section class="about-hero">
+        <div class="about-hero-content">
+            <span class="eyebrow">OUR STORY</span>
+
+            <h1>
+                Driven by compassion.
+                <em>United by humanity.</em>
+            </h1>
+
+            <p>
+                Building a future where every person
+                has the opportunity to live with dignity,
+                access essential services and reach
+                their full potential.
+            </p>
+        </div>
+    </section>
+
+    <section class="about-story section-padding">
+
+        <span class="eyebrow dark-eyebrow">WHO WE ARE</span>
+
+        <h2>
+            A commitment to
+            <em>making a difference.</em>
+        </h2>
+
+        <p>
+            AVENARA Foundation is a humanitarian initiative
+            in development, established around the belief
+            that every human life deserves dignity, care
+            and opportunity.
+        </p>
+
+        <p>
+            Our aspirations are centred on healthcare,
+            education, humanitarian assistance and
+            sustainable community development.
+        </p>
+
+    </section>
+
+    <section class="about-mission section-padding">
+
+        <article>
+            <span>01 — OUR MISSION</span>
+
+            <h2>To serve with purpose.</h2>
+
+            <p>
+                To advance human wellbeing through
+                compassionate healthcare initiatives,
+                educational opportunities, humanitarian
+                assistance and sustainable community
+                development.
+            </p>
+        </article>
+
+        <article>
+            <span>02 — OUR VISION</span>
+
+            <h2>A future of dignity for all.</h2>
+
+            <p>
+                A world where communities are empowered,
+                essential services are accessible and
+                every individual has an opportunity
+                to thrive.
+            </p>
+        </article>
+
+    </section>
+
+    <section class="about-values section-padding">
+
+        <span class="eyebrow dark-eyebrow">WHAT GUIDES US</span>
+
+        <h2>Our core <em>values.</em></h2>
+
+        <div class="values-grid">
+
+            <article>
+                <span>01</span>
+                <h3>Compassion</h3>
+                <p>We approach every person with empathy and care.</p>
+            </article>
+
+            <article>
+                <span>02</span>
+                <h3>Integrity</h3>
+                <p>We value honesty, transparency and accountability.</p>
+            </article>
+
+            <article>
+                <span>03</span>
+                <h3>Dignity</h3>
+                <p>We respect the worth and rights of every individual.</p>
+            </article>
+
+            <article>
+                <span>04</span>
+                <h3>Inclusion</h3>
+                <p>We believe everyone deserves an opportunity to participate.</p>
+            </article>
+
+        </div>
+
+    </section>
+       
+<section class="about-storytelling">
+
+    <div class="story-image"></div>
+
+    <div class="story-content">
+
+        <span class="eyebrow dark-eyebrow">
+            WHY WE EXIST
+        </span>
+
+        <h2>
+            Because humanity
+            <em>comes first.</em>
+        </h2>
+
+        <p>
+            Behind every community are people with hopes,
+            ambitions and challenges that deserve attention.
+        </p>
+
+        <p>
+            AVENARA Foundation aspires to be part of a
+            compassionate response, bringing people,
+            resources and ideas together to support
+            meaningful and lasting change.
+        </p>
+
+        <a href="/programs" class="text-link">
+            Explore our areas of action ↗
+        </a>
+
+    </div>
+
+</section>
+
+<section class="about-partnership">
+
+    <span class="eyebrow">TOGETHER, WE CAN DO MORE</span>
+
+    <h2>
+        Change begins when
+        <em>we work together.</em>
+    </h2>
+
+    <p>
+        We welcome individuals, organizations and
+        partners who share our commitment to
+        humanitarian development.
+    </p>
+
+    <a href="/volunteer" class="button-primary">
+        Get involved ↗
+    </a>
+
+</section>
+
+
+</main>
+
+<footer class="footer">
+    <div class="footer-bottom">
+        <span>© 2026 AVENARA Foundation.</span>
+        <span>Health. Humanity. Dignity.</span>
+    </div>
+</footer>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+</body>
+</html>

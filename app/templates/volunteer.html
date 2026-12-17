@@ -1,0 +1,298 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Volunteer | AVENARA Foundation</title>
+
+    <meta name="description"
+          content="Express your interest in volunteering with AVENARA Foundation and supporting humanitarian initiatives.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <a href="/" class="brand">
+        <span class="brand-symbol">A</span>
+        <span>
+            <strong>AVENARA</strong>
+            <small>FOUNDATION</small>
+        </span>
+    </a>
+
+    <button class="menu-toggle"
+            id="menuToggle"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="mainNavigation">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <nav class="nav-links" id="mainNavigation">
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/programs">Our Programs</a>
+        <a href="/volunteer" aria-current="page">Volunteer</a>
+    </nav>
+
+    <a href="/donate" class="nav-donate">
+        Donate <span>↗</span>
+    </a>
+
+</header>
+
+<main>
+
+    <!-- VOLUNTEER HERO -->
+
+    <section class="volunteer-hero">
+
+        <div class="volunteer-hero-content">
+
+            <span class="eyebrow">
+                BE PART OF SOMETHING MEANINGFUL
+            </span>
+
+            <h1>
+                Your time can create
+                <em>lasting possibilities.</em>
+            </h1>
+
+            <p>
+                Meaningful change begins when people
+                come together with compassion,
+                commitment and a shared purpose.
+            </p>
+
+            <a href="#volunteer-form" class="button-primary">
+                Express your interest ↗
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- INTRODUCTION -->
+
+    <section class="volunteer-intro section-padding">
+
+        <span class="eyebrow dark-eyebrow">
+            WHY VOLUNTEER
+        </span>
+
+        <h2>
+            Be part of a future built on
+            <em>humanity and dignity.</em>
+        </h2>
+
+        <p>
+            AVENARA Foundation is developing its humanitarian
+            initiatives. We welcome interest from individuals
+            who share our commitment to healthcare, education,
+            humanitarian assistance and community development.
+        </p>
+
+    </section>
+
+
+    <!-- VOLUNTEER OPPORTUNITIES -->
+
+    <section class="volunteer-opportunities section-padding">
+
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow dark-eyebrow">
+                    WHERE YOU CAN CONTRIBUTE
+                </span>
+
+                <h2>Different skills. <em>One purpose.</em></h2>
+            </div>
+        </div>
+
+        <div class="volunteer-grid">
+
+            <article class="volunteer-card">
+                <span>01</span>
+                <h3>Healthcare Support</h3>
+                <p>
+                    Interest in health awareness,
+                    medical outreach and community wellbeing.
+                </p>
+            </article>
+
+            <article class="volunteer-card">
+                <span>02</span>
+                <h3>Education and Mentorship</h3>
+                <p>
+                    Supporting learning, mentorship
+                    and skills development initiatives.
+                </p>
+            </article>
+
+            <article class="volunteer-card">
+                <span>03</span>
+                <h3>Humanitarian Assistance</h3>
+                <p>
+                    Interest in community support,
+                    relief coordination and humanitarian work.
+                </p>
+            </article>
+
+            <article class="volunteer-card">
+                <span>04</span>
+                <h3>Administration and Technology</h3>
+                <p>
+                    Contributing organizational,
+                    communication and technical skills.
+                </p>
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- VOLUNTEER INTEREST FORM -->
+
+    <section class="volunteer-form-section section-padding"
+             id="volunteer-form">
+
+        <div class="volunteer-form-heading">
+
+            <span class="eyebrow dark-eyebrow">
+                TAKE THE FIRST STEP
+            </span>
+
+            <h2>
+                Express your <em>interest.</em>
+            </h2>
+
+            <p>
+                Tell us a little about yourself and
+                how you would like to contribute.
+                This is an expression of interest,
+                not confirmation of a volunteer placement.
+            </p>
+
+        </div>
+       {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, message in messages %}
+            {% if category != 'admin_success' %}
+                <div class="form-alert {{ category }}" role="alert">
+                    {{ message }}
+                </div>
+            {% endif %}
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+        <form class="volunteer-form"
+      action="{{ url_for('volunteer') }}"
+      method="POST">
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label for="fullName">Full name</label>
+                    <input type="text"
+                           id="fullName"
+                           name="full_name"
+                           placeholder="Your full name"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email address</label>
+                    <input type="email"
+                           id="email"
+                           name="email"
+                           placeholder="you@example.com"
+                           required>
+                </div>
+
+            </div>
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label for="phone">Phone number</label>
+                    <input type="tel"
+                           id="phone"
+                           name="phone"
+                           placeholder="Your phone number">
+                </div>
+
+                <div class="form-group">
+                    <label for="interest">Area of interest</label>
+
+                    <select id="interest"
+                            name="interest"
+                            required>
+
+                        <option value="">Select an area</option>
+                        <option value="healthcare">Healthcare Support</option>
+                        <option value="education">Education and Mentorship</option>
+                        <option value="humanitarian">Humanitarian Assistance</option>
+                        <option value="administration">Administration and Technology</option>
+                        <option value="other">Other</option>
+
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="form-group">
+                <label for="message">
+                    Tell us how you would like to contribute
+                </label>
+
+                <textarea id="message"
+                          name="message"
+                          rows="5"
+                          placeholder="Share your interests, experience or skills..."></textarea>
+            </div>
+
+            <button type="submit" class="button-primary">
+                Submit expression of interest ↗
+            </button>
+
+            <p class="form-note">
+                Your information should only be used
+                to respond to your expression of interest.
+            </p>
+
+        </form>
+
+    </section>
+
+</main>
+
+
+<footer class="footer">
+
+    <div class="footer-bottom">
+        <span>© 2026 AVENARA Foundation.</span>
+        <span>Health. Humanity. Dignity.</span>
+    </div>
+
+</footer>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+</body>
+</html>

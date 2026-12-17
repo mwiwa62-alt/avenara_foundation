@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Donate | AVENARA Foundation</title>
+
+    <meta name="description"
+          content="Support AVENARA Foundation's humanitarian mission through a donation.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <a href="/" class="brand">
+        <span class="brand-symbol">A</span>
+        <span>
+            <strong>AVENARA</strong>
+            <small>FOUNDATION</small>
+        </span>
+    </a>
+
+    <button class="menu-toggle"
+            id="menuToggle"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="mainNavigation">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <nav class="nav-links" id="mainNavigation">
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/programs">Our Programs</a>
+        <a href="/volunteer">Volunteer</a>
+    </nav>
+
+    <a href="/donate" class="nav-donate" aria-current="page">
+        Donate <span>↗</span>
+    </a>
+
+</header>
+
+<main>
+
+    <section class="volunteer-hero donate-hero">
+
+        <div class="volunteer-hero-content">
+
+            <span class="eyebrow">
+                MAKE A DIFFERENCE
+            </span>
+
+            <h1>
+                Your generosity can create
+                <em>lasting possibilities.</em>
+            </h1>
+
+            <p>
+                Every contribution represents an opportunity
+                to advance compassion, dignity and hope.
+                Join us as we work towards meaningful humanitarian change.
+            </p>
+
+            <a href="#donation-form" class="button-primary">
+                Make a donation ↗
+            </a>
+
+        </div>
+
+    </section>
+
+    <section class="volunteer-intro section-padding">
+
+        <span class="eyebrow dark-eyebrow">
+            SUPPORT OUR MISSION
+        </span>
+
+        <h2>
+            Give with purpose.
+            <em>Help build a better future.</em>
+        </h2>
+
+        <p>
+            AVENARA Foundation is developing initiatives
+            focused on healthcare, education, humanitarian
+            assistance and community development.
+
+            Your support can help us build the foundation
+            for these efforts.
+        </p>
+
+    </section>
+
+    <section class="volunteer-form-section section-padding"
+             id="donation-form">
+
+        <div class="volunteer-form-heading">
+
+            <span class="eyebrow dark-eyebrow">
+                SUPPORT AVENARA
+            </span>
+
+            <h2>
+                Make your <em>contribution.</em>
+            </h2>
+
+            <p>
+                Choose an amount and your preferred payment method.
+            </p>
+
+        </div>
+
+        <form class="volunteer-form" id="donationForm">
+
+            <div class="form-group">
+                <label>Choose your donation amount</label>
+
+                <div class="donation-amounts">
+
+                    <label>
+                        <input type="radio" name="amount" value="500">
+                        <span>KES 500</span>
+                    </label>
+
+                    <label>
+                        <input type="radio" name="amount" value="1000">
+                        <span>KES 1,000</span>
+                    </label>
+
+                    <label>
+                        <input type="radio" name="amount" value="2500">
+                        <span>KES 2,500</span>
+                    </label>
+
+                    <label>
+                        <input type="radio" name="amount" value="5000">
+                        <span>KES 5,000</span>
+                    </label>
+
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="customAmount">Or enter another amount (KES)</label>
+
+                <input type="number"
+                       id="customAmount"
+                       name="custom_amount"
+                       min="1"
+                       step="1"
+                       placeholder="Enter your amount">
+            </div>
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label for="donorName">Full name</label>
+
+                    <input type="text"
+                           id="donorName"
+                           name="full_name"
+                           placeholder="Your full name"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="donorEmail">Email address</label>
+
+                    <input type="email"
+                           id="donorEmail"
+                           name="email"
+                           placeholder="you@example.com"
+                           required>
+                </div>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Choose your payment method</label>
+
+                <div class="payment-methods">
+
+                    <label class="payment-option">
+                        <input type="radio"
+                               name="payment_method"
+                               value="mpesa"
+                               required>
+                        <span>
+                            <strong>M-Pesa</strong>
+                            <small>Pay using your mobile money account</small>
+                        </span>
+                    </label>
+
+                    <label class="payment-option">
+                        <input type="radio"
+                               name="payment_method"
+                               value="card">
+                        <span>
+                            <strong>Visa / Mastercard</strong>
+                            <small>Pay using a debit or credit card</small>
+                        </span>
+                    </label>
+
+                    <label class="payment-option">
+                        <input type="radio"
+                               name="payment_method"
+                               value="paypal">
+                        <span>
+                            <strong>PayPal</strong>
+                            <small>For donors using PayPal</small>
+                        </span>
+                    </label>
+
+                </div>
+
+            </div>
+
+            <button type="button"
+                    class="button-primary"
+                    disabled>
+                Payment integration coming soon
+            </button>
+
+            <p class="form-note">
+                Payments are not yet active. Your donation will only
+                be processed once the secure payment integrations
+                have been completed and verified.
+            </p>
+
+        </form>
+
+    </section>
+
+</main>
+
+<footer class="footer">
+
+    <div class="footer-bottom">
+        <span>© 2026 AVENARA Foundation.</span>
+        <span>Health. Humanity. Dignity.</span>
+    </div>
+
+</footer>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+</body>
+</html>

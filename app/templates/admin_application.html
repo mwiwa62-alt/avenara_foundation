@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Review Application | AVENARA Foundation</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="admin-dashboard-body">
+
+    <header class="admin-header">
+        <a href="{{ url_for('home') }}" class="admin-brand">
+            AVENARA
+            <span>FOUNDATION</span>
+        </a>
+
+        <div class="admin-header-right">
+            <span>Administrator: {{ session.admin_username }}</span>
+            <a href="{{ url_for('admin_logout') }}" class="admin-logout">
+                Sign Out
+            </a>
+        </div>
+    </header>
+
+    <main class="admin-dashboard">
+
+        <a href="{{ url_for('admin_dashboard') }}" class="admin-back-link">
+            ← Back to applications
+        </a>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, message in messages %}
+            <div class="form-alert {{ category }}" role="alert">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+        <section class="admin-welcome">
+            <p class="admin-eyebrow">APPLICATION REVIEW</p>
+            <h1>{{ application.full_name }}</h1>
+            <p>Review the volunteer's expression of interest.</p>
+        </section>
+
+        <section class="admin-stat-card">
+
+            <h2>Personal information</h2>
+
+            <p><strong>Email:</strong> {{ application.email }}</p>
+            <p><strong>Phone:</strong> {{ application.phone or "Not provided" }}</p>
+            <p><strong>Area of interest:</strong>
+                {{ application.interest|replace('_', ' ')|title }}
+            </p>
+            <p><strong>Submitted:</strong> {{ application.submitted_at }}</p>
+
+            <h2>Message</h2>
+
+            <p>{{ application.message or "No additional message provided." }}</p>
+
+            <h2>Update application status</h2>
+
+<form method="POST"
+      action="{{ url_for('update_application_status', application_id=application.id) }}">
+
+    <div class="form-group">
+        <label for="status">Select status</label>
+
+        <select name="status" id="status" required>
+            <option value="Pending"
+                {% if application.status == 'Pending' %}selected{% endif %}>
+                Pending
+            </option>
+
+            <option value="Under Review"
+                {% if application.status == 'Under Review' %}selected{% endif %}>
+                Under Review
+            </option>
+
+            <option value="Accepted"
+                {% if application.status == 'Accepted' %}selected{% endif %}>
+                Accepted
+            </option>
+
+            <option value="Declined"
+                {% if application.status == 'Declined' %}selected{% endif %}>
+                Declined
+            </option>
+        </select>
+    </div>
+
+    <button type="submit" class="admin-login-button">
+        Save Status
+    </button>
+
+</form>
+        </section>
+
+    </main>
+
+</body>
+</html>

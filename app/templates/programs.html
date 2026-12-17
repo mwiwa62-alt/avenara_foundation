@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Our Programs | AVENARA Foundation</title>
+
+    <meta name="description"
+          content="Explore AVENARA Foundation's humanitarian focus areas, including healthcare, education, emergency relief and community development.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <a href="/" class="brand">
+        <span class="brand-symbol">A</span>
+        <span>
+            <strong>AVENARA</strong>
+            <small>FOUNDATION</small>
+        </span>
+    </a>
+
+    <button class="menu-toggle"
+            id="menuToggle"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="mainNavigation">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <nav class="nav-links" id="mainNavigation">
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/programs">Our Programs</a>
+        <a href="/volunteer">Volunteer</a>
+    </nav>
+
+    <a href="/donate" class="nav-donate">
+        Donate <span>↗</span>
+    </a>
+
+</header>
+
+<main>
+
+    <!-- PROGRAMS HERO -->
+
+    <section class="programs-hero">
+
+        <div class="programs-hero-content">
+
+            <span class="eyebrow">
+                OUR HUMANITARIAN FOCUS
+            </span>
+
+            <h1>
+                Turning compassion
+                into <em>meaningful action.</em>
+            </h1>
+
+            <p>
+                We aspire to support stronger, healthier
+                and more resilient communities through
+                humanitarian initiatives and sustainable
+                development.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- PROGRAM INTRODUCTION -->
+
+    <section class="programs-intro section-padding">
+
+        <span class="eyebrow dark-eyebrow">
+            OUR AREAS OF ACTION
+        </span>
+
+        <h2>
+            Four pathways towards
+            <em>lasting change.</em>
+        </h2>
+
+        <p>
+            Our program priorities reflect the belief
+            that healthier, educated and empowered
+            communities create a stronger future for everyone.
+        </p>
+
+    </section>
+
+
+    <!-- PROGRAM 01 -->
+
+    <section class="program-detail section-padding">
+
+        <div class="program-detail-image healthcare-photo"></div>
+
+        <div class="program-detail-content">
+
+            <span>01 — HEALTHCARE</span>
+
+            <h2>Community Healthcare</h2>
+
+            <p>
+                Access to healthcare is fundamental
+                to human dignity and wellbeing.
+            </p>
+
+            <p>
+                We aim to support preventive health
+                awareness, community medical outreach
+                and initiatives that strengthen access
+                to essential healthcare services.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- PROGRAM 02 -->
+
+    <section class="program-detail section-padding reverse">
+
+        <div class="program-detail-image education-photo"></div>
+
+        <div class="program-detail-content">
+
+            <span>02 — EDUCATION</span>
+
+            <h2>Education and Opportunity</h2>
+
+            <p>
+                Education creates opportunities
+                for individuals and communities.
+            </p>
+
+            <p>
+                We aspire to support learning,
+                mentorship, skills development
+                and initiatives that encourage
+                lifelong growth.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- PROGRAM 03 -->
+
+    <section class="program-detail section-padding">
+
+        <div class="program-detail-image relief-photo"></div>
+
+        <div class="program-detail-content">
+
+            <span>03 — HUMANITARIAN RELIEF</span>
+
+            <h2>Emergency Humanitarian Relief</h2>
+
+            <p>
+                Compassion matters most when
+                individuals and families face hardship.
+            </p>
+
+            <p>
+                Our humanitarian priorities include
+                supporting emergency assistance,
+                essential supplies and community
+                recovery initiatives.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- PROGRAM 04 -->
+
+    <section class="program-detail section-padding reverse">
+
+        <div class="program-detail-image development-photo"></div>
+
+        <div class="program-detail-content">
+
+            <span>04 — COMMUNITY DEVELOPMENT</span>
+
+            <h2>Sustainable Community Development</h2>
+
+            <p>
+                Strong communities are built
+                through inclusion and shared responsibility.
+            </p>
+
+            <p>
+                We aim to encourage community-led
+                initiatives, environmental responsibility
+                and sustainable development opportunities.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- FINAL CALL TO ACTION -->
+
+    <section class="programs-cta">
+
+        <span class="eyebrow">
+            BE PART OF THE CHANGE
+        </span>
+
+        <h2>
+            Meaningful change
+            starts with <em>participation.</em>
+        </h2>
+
+        <p>
+            Join us in supporting a future shaped
+            by compassion, dignity and opportunity.
+        </p>
+
+        <a href="/volunteer" class="button-primary">
+            Get involved ↗
+        </a>
+
+    </section>
+
+</main>
+
+
+<footer class="footer">
+
+    <div class="footer-bottom">
+        <span>© 2026 AVENARA Foundation.</span>
+        <span>Health. Humanity. Dignity.</span>
+    </div>
+
+</footer>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+</body>
+</html>
